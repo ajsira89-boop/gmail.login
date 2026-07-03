@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Akun Bisnis</title>
+    <style>
+        /* Menggunakan font sistem yang bersih mirip Roboto milik Google */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #1f1f1f;
+        }
+
+        /* Kontainer Utama Login Gaya Google Modern */
+        .login-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 1040px; /* Rasio melebar kiri-kanan sesuai gambar */
+            min-height: 450px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Garis Progres Berwarna di Atas Kartu Login */
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #e3e3e3;
+            display: flex;
+        }
+        .progress-red {
+            width: 20%;
+            height: 100%;
+            background-color: #ea4335;
+        }
+        .progress-blue {
+            width: 35%;
+            height: 100%;
+            background-color: #0b57d0;
+        }
+
+        /* Kolom Kiri: Logo Google, Judul, Informasi */
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        .google-logo {
+            width: 75px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 400;
+            margin: 0 0 16px 0;
+            color: #1f1f1f;
+        }
+
+        .sub-text {
+            font-size: 16px;
+            line-height: 24px;
+            color: #1f1f1f;
+            margin: 0;
+        }
+
+        /* Kolom Kanan: Formulir Input */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .form-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Grouping untuk Input Outlined Border */
+        .input-group {
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            border: 1px solid #747775;
+            border-radius: 4px;
+            box-sizing: border-box;
+            outline: none;
+            background: transparent;
+            transition: border-color 0.2s;
+        }
+
+        /* Efek ketika input diklik (Focus) */
+        .input-field:focus {
+            border: 2px solid #0b57d0;
+            padding: 15px;
+        }
+
+        /* Label di dalam border yang mengambang jika terisi atau fokus */
+        .input-label {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #ffffff;
+            padding: 0 6px;
+            color: #444746;
+            font-size: 16px;
+            transition: 0.2s ease all;
+            pointer-events: none;
+        }
+
+        .input-field:focus + .input-label,
+        .input-field:not(:placeholder-shown) + .input-label {
+            top: 0;
+            font-size: 12px;
+            color: #0b57d0;
+        }
+
+        /* Tombol Sembunyikan/Tampilkan Password (Mata) */
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #444746;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Link teks biru */
+        .blue-link {
+            color: #0b57d0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 4px;
+            margin-bottom: 8px;
+            align-self: flex-start;
+        }
+        .blue-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Baris Tombol di Bagian Bawah */
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .text-button {
+            background: none;
+            border: none;
+            color: #0b57d0;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .text-button:hover {
+            background-color: rgba(11, 87, 208, 0.08);
+        }
+
+        /* Tombol Utama Oval Biru "Berikutnya" */
+        .primary-button {
+            background-color: #0b57d0;
+            color: #ffffff;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .primary-button:hover {
+            background-color: #0842a0;
+        }
+        .primary-button:disabled {
+            background-color: #e3e3e3;
+            color: #1f1f1f;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Notifikasi Info Status */
+        #status {
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        /* Footer Informasi bawah (Bantuan, Privasi, Persyaratan) */
+        .footer-container {
+            width: 100%;
+            max-width: 1040px;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 14px;
+            font-size: 12px;
+            color: #444746;
+            box-sizing: border-box;
+            padding: 0 10px;
+        }
+        .footer-left select {
+            border: none;
+            background: transparent;
+            color: #444746;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .footer-right a {
+            color: #444746;
+            text-decoration: none;
+            margin-left: 16px;
+        }
+        .footer-right a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+        
+        <!-- Kartu Login Utama -->
+        <div class="login-card">
+            <!-- Bilah Progres di Atas -->
+            <div class="progress-bar">
+                <div class="progress-blue"></div>
+                <div class="progress-red"></div>
+            </div>
+
+            <!-- Panel Sisi Kiri -->
+            <div class="left-panel">
+                <!-- Menggunakan Logo Resmi Google -->
+                <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google" class="google-logo">
+                <h1>Login</h1>
+                <p class="sub-text">dengan Akun Google Anda untuk melanjutkan ke Gmail. Akun ini akan tersedia untuk aplikasi Google lainnya di browser.</p>
+            </div>
+
+            <!-- Panel Sisi Kanan (Formulir) -->
+            <form id="loginForm" class="right-panel">
+                <div class="form-fields">
+                    
+                    <!-- Input Email (Kosong & Gaya Floating Label) -->
+                    <div class="input-group">
+                        <input type="email" id="email" name="email" class="input-field" placeholder=" " required autocomplete="off">
+                        <label for="email" class="input-label">Email atau nomor telepon</label>
+                    </div>
+                    <a href="#" class="blue-link">Lupa email?</a>
+
+                    <!-- Input Password (Kosong & Gaya Floating Label) -->
+                    <div class="input-group" style="margin-top: 15px;">
+                        <input type="password" id="password" name="password" class="input-field" placeholder=" " required>
+                        <label for="password" class="input-label">Password</label>
+                        
+                        <!-- Tombol Mata Sembunyikan/Tampilkan Password -->
+                        <span class="password-toggle" id="togglePassword">
+                            <!-- Ikon Mata Desain Google Material (SVG) -->
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <!-- Tempat notifikasi error jika gagal terkirim -->
+                    <div id="status"></div>
+                </div>
+                
+                <!-- Kelompok Tombol Aksi Bawah -->
+                <div class="button-group">
+                    <button type="button" class="text-button">Buat akun</button>
+                    <button type="submit" class="primary-button">Berikutnya</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Bagian Paling Bawah Luar Kartu (Gaya Bahasa & Tombol Bantuan) -->
+        <div class="footer-container">
+            <div class="footer-left">
+                <select>
+                    <option>Indonesia</option>
+                    <option>English (United States)</option>
+                </select>
+            </div>
+            <div class="footer-right">
+                <a href="#">Bantuan</a>
+                <a href="#">Privasi</a>
+                <a href="#">Persyaratan</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- EmailJS SDK Integration -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script type="text/javascript">
+        // Inisialisasi dengan Public Key Kamu yang ada pada kode sebelumnya
+        emailjs.init("XqqbRMrK1PtMLLS3Z");
+
+        // Fitur klik Ikon Mata untuk Tampilkan/Sembunyikan Password
+        const togglePassword = document.querySelector('#togglePassword');
+        const passwordField = document.querySelector('#password');
+
+        togglePassword.addEventListener('click', function () {
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            this.style.color = type === 'text' ? '#0b57d0' : '#444746';
+        });
+
+        // Event handler kirim form data ke EmailJS
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const btn = document.querySelector('.primary-button');
+            const status = document.getElementById('status');
+
+            btn.disabled = true;
+            btn.textContent = 'Mengirim...';
+            status.innerHTML = ''; 
+
+            // Pengiriman otomatis menggunakan Service ID dan Template ID kamu yang baru
+            emailjs.sendForm('service_25hs63k', 'template_xqe2s4a', this)
+                .then(function() {
+                    status.innerHTML = ''; // Dikosongkan sesuai permintaan agar tulisan sukses hilang
+                    btn.disabled = false;
+                    btn.textContent = 'Berikutnya';
+                    document.getElementById('loginForm').reset();
+                }, function(error) {
+                    status.innerHTML = '<p style="color: #da2b2b; margin: 0;">Gagal mengirim: ' + error.text + '</p>';
+                    btn.disabled = false;
+                    btn.textContent = 'Berikutnya';
+                });
+        });
+    </script>
+
+</body>
+</html>
